@@ -274,6 +274,91 @@ header {
 
 
 /* =====================================================
+   SMART GOALS SECTION
+   ===================================================== */
+
+.goals-outer {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 5%;
+  padding-bottom: 6rem;
+  background: transparent;
+}
+
+.goals-inner {
+  width: 100%;
+  max-width: 1600px;
+  background: transparent;
+}
+
+.goals-major-heading {
+  margin: 0;
+  color: black;
+  background-color: white;
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  font-size: clamp(1.4rem, 5vw, 3rem);
+}
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 5vh, 5rem);
+  background: transparent;
+}
+
+.goal-card {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: transparent;
+}
+
+.goal-tag {
+  color: rgb(128, 128, 128);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+  background: transparent;
+}
+
+.goal-card h2 {
+  margin: 0.4rem 0 1.25rem;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  background: transparent;
+}
+
+.goal-card p {
+  margin: 0 0 1rem;
+  color: #d6d6d6;
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  line-height: 1.55;
+  background: transparent;
+}
+
+.goal-label {
+  color: black;
+  background: white;
+  border-radius: 5px;
+  padding: 0 5px;
+  margin-right: 0.45rem;
+  display: inline-block;
+}
+
+.goal-progress {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgb(128, 128, 128);
+  font-size: clamp(0.9rem, 2.3vw, 1.05rem);
+  line-height: 1.5;
+  background: transparent;
+}
+
+/* =====================================================
    PROJECTS SECTION
    ===================================================== */
 
@@ -637,6 +722,10 @@ i {
    ===================================================== */
 
 @media (min-width: 800px) {
+  .goals-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .project {
     flex-direction: row;
     align-items: flex-start;
