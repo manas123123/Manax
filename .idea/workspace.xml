@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="c40fc1b9-e82e-449c-8ea2-7c370c7bb99f" name="Changes" comment="Add IntelliJ IDEA project configuration files" />
+    <list default="true" id="c40fc1b9-e82e-449c-8ea2-7c370c7bb99f" name="Changes" comment="Add SMART Goals section with layout and responsive styling" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -10,22 +13,22 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "manas123123"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;manas123123&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/manas123123/Manax.git",
-    "accountId": "36f8484b-1099-4132-9fc3-2889d2deee0c"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/manas123123/Manax.git&quot;,
+    &quot;accountId&quot;: &quot;36f8484b-1099-4132-9fc3-2889d2deee0c&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 2
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="3FONcggzdFNMIbbDvJc2EXaNkrw" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -33,12 +36,18 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JavaScript Debug.index.html.executor": "Debug",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "why-me-video",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/agraw/OneDrive/Desktop/CODE/JS/Manax",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -46,6 +55,16 @@
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\agraw\OneDrive\Desktop\CODE\JS\Manax" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="index.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/Manax/index.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JavaScript Debug.index.html" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -63,6 +82,10 @@
       <option name="presentableId" value="Default" />
       <updated>1781942241018</updated>
       <workItem from="1781942243294" duration="71000" />
+      <workItem from="1782087632869" duration="1335000" />
+      <workItem from="1782352957594" duration="603000" />
+      <workItem from="1785725165857" duration="218000" />
+      <workItem from="1785725659769" duration="678000" />
     </task>
     <task id="LOCAL-00001" summary="Add IntelliJ IDEA project configuration files">
       <option name="closed" value="true" />
@@ -72,14 +95,43 @@
       <option name="project" value="LOCAL" />
       <updated>1781942309785</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Update IntelliJ IDEA workspace settings for project configuration management">
+      <option name="closed" value="true" />
+      <created>1782087669087</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1782087669087</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Add SMART Goals section with layout and responsive styling">
+      <option name="closed" value="true" />
+      <created>1785726339221</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1785726339221</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Add IntelliJ IDEA project configuration files" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add IntelliJ IDEA project configuration files" />
+    <MESSAGE value="Update IntelliJ IDEA workspace settings for project configuration management" />
+    <MESSAGE value="Add SMART Goals section with layout and responsive styling" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add SMART Goals section with layout and responsive styling" />
   </component>
 </project>
