@@ -179,7 +179,7 @@ header {
   display: flex;
   justify-content: center;
   padding: 2rem 5%;
-  padding-bottom: 10rem;
+  padding-bottom: 6rem;
   background: transparent;
 }
 
@@ -208,6 +208,119 @@ header {
 }
 
 .intro2 {
+  background: transparent;
+}
+
+/* =====================================================
+   ABOUT ME VIDEO SECTION
+   ===================================================== */
+
+.about-video-outer {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 5%;
+  background: transparent;
+}
+
+.about-video-inner {
+  width: 100%;
+  max-width: 1600px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+}
+
+.about-video-title {
+  background: transparent;
+}
+
+.about-video-major-heading {
+  width: fit-content;
+  margin: 0;
+  padding: 0.5rem 1.2rem;
+  color: black;
+  background-color: white;
+  font-size: clamp(1.4rem, 5vw, 3rem);
+}
+
+.about-video-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.8rem 0 0;
+  color: rgb(128, 128, 128);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  background: transparent;
+}
+
+.about-video-meta span {
+  padding-left: 0.6rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+  color: #d6d6d6;
+  background: transparent;
+}
+
+.about-video {
+  width: 100%;
+  background: transparent;
+}
+
+.about-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  object-fit: contain;
+  background: black;
+}
+
+/* =====================================================
+   PORTFOLIO PURPOSE SECTION
+   ===================================================== */
+
+.purpose-outer {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 5% 6rem;
+  background: transparent;
+}
+
+.purpose-inner {
+  width: 100%;
+  max-width: 1600px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+}
+
+.purpose-major-heading {
+  width: fit-content;
+  margin: 0;
+  padding: 0.5rem 1.2rem;
+  color: black;
+  background-color: white;
+  font-size: clamp(1.4rem, 5vw, 3rem);
+}
+
+.purpose-copy {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0;
+  color: #d6d6d6;
+  font-size: clamp(1.05rem, 2.8vw, 1.65rem);
+  line-height: 1.55;
   background: transparent;
 }
 
@@ -359,6 +472,67 @@ header {
 }
 
 /* =====================================================
+   REFLECTION & CRITIQUE SECTION
+   ===================================================== */
+
+.reflection-outer {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 5% 6rem;
+  background: transparent;
+}
+
+.reflection-inner {
+  width: 100%;
+  max-width: 1600px;
+  background: transparent;
+}
+
+.reflection-major-heading {
+  display: inline-block;
+  margin: 0;
+  padding: 0.5rem 1.2rem;
+  color: black;
+  background-color: white;
+  font-size: clamp(1.4rem, 5vw, 3rem);
+}
+
+.reflection-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: clamp(2rem, 5vh, 5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+}
+
+.reflection-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+}
+
+.reflection-item:last-child {
+  border-bottom: 0;
+}
+
+.reflection-item p {
+  margin: 0;
+  color: #d6d6d6;
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  line-height: 1.55;
+  background: transparent;
+}
+
+.reflection-item .reflection-label {
+  margin-bottom: 0.6rem;
+  color: rgb(128, 128, 128);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* =====================================================
    PROJECTS SECTION
    ===================================================== */
 
@@ -396,8 +570,8 @@ header {
   display: flex;
   flex-direction: column;
   /* stack on mobile */
-  gap: 5rem;
-  margin-bottom: clamp(15rem, 7vh, 8rem);
+  gap: 3rem;
+  margin-bottom: clamp(5rem, 10vh, 9rem);
   background: transparent;
 }
 
@@ -419,10 +593,26 @@ header {
   background: transparent;
 }
 
+.project-title {
+  background: transparent;
+}
+
+.project-tag {
+  flex-shrink: 0;
+  padding: 0.28rem 0.55rem;
+  border-radius: 5px;
+  color: black;
+  background: white;
+  font-size: clamp(0.68rem, 1.7vw, 0.78rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
 .stack {
+  width: 100%;
   font-size: clamp(0.75rem, 2.5vw, 1.3rem);
-  padding: 0.25rem 0.5rem;
-  padding-top: 1rem;
+  padding: 0;
   color: #afafaf;
   background: transparent;
 }
@@ -459,10 +649,33 @@ header {
 }
 
 .desc-text {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  font-size: clamp(1.05rem, 3.5vw, 1.8rem);
-  line-height: 1.65;
+  margin-top: 1.25rem;
+  margin-bottom: 0.9rem;
+  font-size: clamp(0.98rem, 2.8vw, 1.45rem);
+  line-height: 1.6;
+  background: transparent;
+}
+
+.project-reflection {
+  margin: 0.2rem 0 1.15rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+}
+
+.project-reflection span {
+  color: rgb(128, 128, 128);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  background: transparent;
+}
+
+.project-reflection p {
+  margin: 0.35rem 0 0;
+  color: #bdbdbd;
+  font-size: clamp(0.85rem, 2.2vw, 0.98rem);
+  line-height: 1.5;
   background: transparent;
 }
 
@@ -630,6 +843,25 @@ i {
   transition-timing-function: ease-out;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hidden-left,
+  .hidden-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 
 /* =====================================================
    KEYFRAME ANIMATIONS
@@ -724,6 +956,37 @@ i {
 @media (min-width: 800px) {
   .goals-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-video-inner,
+  .purpose-inner {
+    grid-template-columns: minmax(14rem, 0.65fr) minmax(0, 1.35fr);
+    gap: clamp(3rem, 8vw, 9rem);
+    padding: 3rem 0;
+  }
+
+  .purpose-copy {
+    padding-top: 0.35rem;
+  }
+
+  .reflection-grid {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 2rem 0;
+  }
+
+  .reflection-item {
+    padding: 0 2rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 0;
+  }
+
+  .reflection-item:first-child {
+    padding-left: 0;
+  }
+
+  .reflection-item:last-child {
+    padding-right: 0;
+    border-right: 0;
   }
 
   .project {
