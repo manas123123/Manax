@@ -1,11 +1,10 @@
 const projects = [
    {
       title: "OpenStory",
-      stack: "Python, GTA SCM, CLEO, Gemini",
-      category: "Game Mod",
+      stack: "Python, GTA SCM, CLEO",
       imageUrl: "image/OpenStory.png",
       link: "https://github.com/manas123123/OpenStory",
-      description: 'A GTA San Andreas mod with <span class="highlight">AI-generated missions</span> that adapt to your gameplay. A Python companion turns Gemini drafts into playable missions with native GTA objectives, combat, and vehicle chases.',
+      description: 'OpenStory is a GTA San Andreas mod that creates <span class="highlight">AI-generated missions</span> while you play. A <span class="highlight">Python companion</span> checks mission drafts and converts them into playable sequences. A custom <span class="highlight">GTA SCM and CLEO runtime</span> handles mission markers, cutscenes, combat, and vehicle chases. After each mission, the game reports what happened so the campaign can adapt to your results.',
       hasBorder: false
    },
 
