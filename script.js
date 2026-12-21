@@ -1,4 +1,13 @@
 const projects = [
+   {
+      title: "OpenStory",
+      stack: "Python, GTA SCM, CLEO, Gemini",
+      category: "Game Mod",
+      imageUrl: "image/OpenStory.png",
+      link: "https://github.com/manas123123/OpenStory",
+      description: 'A GTA San Andreas mod with <span class="highlight">AI-generated missions</span> that adapt to your gameplay. A Python companion turns Gemini drafts into playable missions with native GTA objectives, combat, and vehicle chases.',
+      hasBorder: false
+   },
 
    {
       title: "StockSprout",
