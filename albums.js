@@ -9,6 +9,8 @@ const audio = carousel.querySelector("audio");
 const status = carousel.querySelector(".album-status");
 const middle = Math.floor(covers.length / 2);
 let selected = middle;
+let playing = false;
+let playbackRequest = 0;
 let drag;
 
 function showCover(step) {
@@ -37,8 +39,9 @@ function updateBackground() {
     document.body.style.setProperty("--album-control-tint", light ? "white" : "black");
 }
 
-function updatePlayButton() {
-    const playing = !audio.paused && !audio.ended;
+function setPlaying(active) {
+    playing = active;
+    document.body.toggleAttribute("data-playing", playing);
     playButton.setAttribute("aria-label", playing ? "Pause track" : "Play track");
     playIcon.classList.toggle("pause", playing);
     playIcon.classList.toggle("play", !playing);
@@ -47,32 +50,50 @@ function updatePlayButton() {
 function selectTrack() {
     const track = covers[selected].dataset.track;
     if (audio.getAttribute("src") === track) return;
-    audio.pause();
     audio.src = track;
-    updatePlayButton();
+    if (playing) playTrack();
+}
+
+function reportPlaybackError() {
+    setPlaying(false);
+    status.textContent = "This track could not be played.";
+}
+
+function playTrack() {
+    const request = ++playbackRequest;
+    setPlaying(true);
+    audio.play().catch(error => {
+        if (request === playbackRequest && playing && error.name !== "AbortError") {
+            reportPlaybackError();
+        }
+    });
 }
 
 function togglePlayback() {
-    if (audio.paused || audio.ended) {
-        const track = audio.src;
-        audio.play().catch(error => {
-            if (error.name !== "AbortError" && track === audio.src) {
-                status.textContent = "This track could not be played.";
-            }
-            updatePlayButton();
-        });
-    } else {
-        audio.pause();
+    if (!playing) {
+        playTrack();
+        return;
     }
+    playbackRequest++;
+    setPlaying(false);
+    audio.pause();
 }
 
 updateBackground();
 selectTrack();
 
-audio.addEventListener("play", updatePlayButton);
-audio.addEventListener("pause", updatePlayButton);
-audio.addEventListener("ended", updatePlayButton);
-audio.addEventListener("error", updatePlayButton);
+audio.addEventListener("play", () => {
+    if (!audio.paused) setPlaying(true);
+});
+audio.addEventListener("pause", () => {
+    if (audio.paused && !audio.ended) setPlaying(false);
+});
+audio.addEventListener("ended", () => {
+    if (playing && audio.ended) showCover(1);
+});
+audio.addEventListener("error", () => {
+    if (audio.error && playing) reportPlaybackError();
+});
 
 controls.querySelector('[data-action="previous"]').addEventListener("click", () => showCover(-1));
 controls.querySelector('[data-action="next"]').addEventListener("click", () => showCover(1));

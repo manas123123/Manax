@@ -1,12 +1,27 @@
 .albums-page {
     --album-stage: #DADCDD;
+    --album-scene: var(--album-stage);
     --album-control-ink: black;
     --album-control-tint: white;
-    --album-control-fill: color-mix(in srgb, var(--album-stage) 80%, var(--album-control-tint));
-    --album-control-hover: color-mix(in srgb, var(--album-stage) 68%, var(--album-control-tint));
-    --album-control-border: color-mix(in srgb, var(--album-stage) 36%, var(--album-control-ink));
-    background: var(--album-stage);
+    --album-control-fill: color-mix(in srgb, var(--album-scene) 80%, var(--album-control-tint));
+    --album-control-hover: color-mix(in srgb, var(--album-scene) 68%, var(--album-control-tint));
+    --album-control-border: color-mix(in srgb, var(--album-scene) 36%, var(--album-control-ink));
+    background: var(--album-scene);
     transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.albums-page[data-playing] {
+    --album-scene: color-mix(in srgb, var(--album-stage) 45%, #17151B);
+}
+
+.albums-page .component-nav,
+.albums-page .theme-toggle {
+    transition: filter 500ms ease;
+}
+
+.albums-page[data-playing] .component-nav,
+.albums-page[data-playing] .theme-toggle {
+    filter: brightness(0.72);
 }
 
 .albums-frame {
@@ -48,9 +63,20 @@
     border-radius: clamp(0.375rem, 0.75cqw, 0.875rem);
     background: var(--sleeve, #608776);
     box-shadow: 0 0.625rem 2.5rem rgb(0 0 0 / 42%);
-    transform: translate(-50%, -50%) translateX(var(--offset))
+    transform: translate(-50%, -50%) translate(var(--offset), var(--lift, 0px))
         perspective(72rem) scale(var(--size)) rotateY(var(--angle));
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 500ms ease, box-shadow 500ms ease;
+}
+
+.albums-page[data-playing] .album-cover[data-position="0"] {
+    --size: 1.045;
+    --lift: clamp(-0.9rem, -1.1cqw, -0.35rem);
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 48%);
+}
+
+.albums-page[data-playing] .album-cover:not([data-position="0"]) {
+    filter: brightness(0.55);
 }
 
 .cover-select {
@@ -206,5 +232,7 @@
 @media (prefers-reduced-motion: reduce) {
     .album-cover,
     .album-controls button,
+    .albums-page .component-nav,
+    .albums-page .theme-toggle,
     .albums-page { transition: none; }
 }
