@@ -1,165 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manas Agrawal</title>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Grotesk:wght@300..700&display=swap"
-        rel="stylesheet">
+    <script src="theme.js"></script>
 </head>
-
 <body>
-    <!-- Header -->
-    <header>
-        <div class="links">
-            <div class="manas button"><a class="button" href="index.html">Manax</a></div>
-            <div class="web">
-                <div class="github button"><a class="button" href="https://github.com/manas123123">github</a></div>
-                <div class="linkedin button"><a class="button"
-                        href="https://www.linkedin.com/in/manas-agrawal-4a80a4183/">linkedIn</a></div>
-                <div class="resume button"><a class="button" href="Resume.pdf">resume</a></div>
-            </div>
-            <div class="email button"><a class="button"
-                    href="mailto:agrawal.manas31@gmail.com">agrawal.manas31@gmail.com</a></div>
-        </div>
-    </header>
-
-    <main>
-        <!-- Hello Section -->
-        <section class="hello-outer">
-            <div class="hello">
-                <div class="hello1 hidden-right">
-                    Hello,
-                </div>
-                <div class="hello2 hidden-right">
-                    I`m Manas Agrawal
-                </div>
-                <div class="hello3 hidden-right">
-                    "Everything is an Art,
-                    the skill lies in the effort."
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section class="about-outer">
-            <div class="about">
-                <!-- Intro -->
-                <div class="intro">
-                    <div class="intro1 hidden-left">
-                        As a second-year Computer Science student, I love tackling real-world problems through
-                        technology.
-                    </div>
-                    <div class="intro1 hidden-left" id="2">
-                        Beyond tech, I spend my time playing guitar, hitting the gym, and discovering new music.
-                    </div>
-
-                </div>
-
-                <!-- Past Experience & Education -->
-                <div class="past">
-                    <div class="past-col">
-                        <h1 class="exp-heading hidden-right">Experience</h1>
-                        <div class="exp">
-                            <div class="exp-content hidden-right">
-                                <div class="exp-content-head">Software Developer Co-op</div>
-                                <div class="exp-loctim">
-                                    <div class="exp-loc">Ericsson Canada</div>
-                                    <div class="exp-tim">May 2026 - August 2027</div>
-                                </div>
-                            </div>
-
-                            <div class="exp-content hidden-right">
-                                <div class="exp-content-head">Research Assistant</div>
-                                <div class="exp-loctim">
-                                    <div class="exp-loc">York University</div>
-                                    <div class="exp-tim">May 2025 - July 2026</div>
-                                </div>
-                            </div>
-
-                            <div class="exp-content hidden-right">
-                                <div class="exp-content-head">Exam Monitor</div>
-                                <div class="exp-loctim">
-                                    <div class="exp-loc">York University</div>
-                                    <div class="exp-tim">Oct 2024 - present</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="past-col">
-                        <h1 class="exp-heading hidden-right">Education</h1>
-                        <div class="edu">
-                            <div class="exp-content hidden-right">
-                                <div class="exp-content-head">York University</div>
-                                <div class="exp-loctim">
-                                    <div class="exp-loc">BSc Computer Science</div>
-                                    <div class="exp-tim">Sept 2023 - April 2027</div>
-                                </div>
-                            </div>
-
-                            <div class="exp-content hidden-right">
-                                <div class="exp-content-head">Thadomal Shahani</div>
-                                <div class="exp-loctim">
-                                    <div class="exp-loc">BE Computer Engineering FY</div>
-                                    <div class="exp-tim">Sept 2022 - April 2023</div>
-                                </div>
-                            </div>
-
-                            <div class="exp-content hidden-right">
-                                <div class="exp-content-head">Wisdom High International</div>
-                                <div class="exp-loctim">
-                                    <div class="exp-loc">School</div>
-                                    <div class="exp-tim">Sept 2010 - April 2022</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section class="projects-outer">
-            <div class="projects-inner">
-                <p class="projects-major-heading hidden-left">Projects</p>
-                <div class="empty"></div>
-                <div class="projects" id="projects-container">
-                    <!-- Projects will be injected here dynamically -->
-                </div>
-            </div>
-        </section>
+    <nav class="component-nav" aria-label="Component previews">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="albums.html">Album Covers</a>
+    </nav>
+    <button class="theme-toggle" type="button" hidden>Dark mode</button>
+    <main class="home-preview">
+        <svg class="wordmark" viewBox="133 250 816 293" role="img" aria-labelledby="wordmark-title">
+            <title id="wordmark-title">Manas Agrawal</title>
+            <image href="image/Manas.svg" width="2048" height="983" />
+        </svg>
     </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-links">
-            <div class="footer-links-link hidden-left" id="F">
-                <a href="https://github.com/manas123123"><img class="link-icon" src="image/icons/github.svg" alt="">github</a>
-            </div>
-            <div class="footer-links-link hidden-left" id="S">
-                <a href="https://www.linkedin.com/in/manas-agrawal-4a80a4183/"><img class="link-icon" src="image/icons/linkedin-in.svg" alt="">linkedIn</a>
-            </div>
-            <div class="footer-links-link hidden-left" id="T">
-                <a href="mailto:agrawal.manas31@gmail.com"><img class="link-icon" src="image/icons/envelope.svg" alt="">email</a>
-            </div>
-        </div>
-
-        <div class="quote hidden-left">
-            "The real problem is not whether machines think, but whether men do." — B.F. Skinner
-        </div>
-
-        <div class="rock">◢▅◣◢▅◣◢▅◣</div>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
-
 </html>

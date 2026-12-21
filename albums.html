@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Covers | Manas Agrawal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="albums.css">
+    <script src="theme.js"></script>
+    <script src="albums.js" defer></script>
+</head>
+<body class="albums-page">
+    <nav class="component-nav" aria-label="Component previews">
+        <a href="index.html">Home</a>
+        <a href="albums.html" aria-current="page">Album Covers</a>
+    </nav>
+    <button class="theme-toggle" type="button" hidden>Dark mode</button>
+    <main class="albums-frame">
+        <section class="album-carousel" aria-label="Album cover carousel">
+            <ol class="cover-track" aria-label="Album covers">
+                <li class="album-cover" data-position="-3" data-background="#DCE5EC" data-track="media/albums/keshi.mp3">
+                    <button class="cover-select" type="button" tabindex="-1" aria-label="Select Keshi">
+                        <img src="image/keshi.jpg" alt="Overhead portrait on a blue-gray staircase with red railings" draggable="false">
+                    </button>
+                </li>
+                <li class="album-cover" data-position="-2" data-background="#DEDFFF" data-track="media/albums/danielca.mp3">
+                    <button class="cover-select" type="button" tabindex="-1" aria-label="Select DanielCA">
+                        <img src="image/danielca.jpg" alt="Grainy blue-toned landscape with a brightly lit figure" draggable="false">
+                    </button>
+                </li>
+                <li class="album-cover" data-position="-1" data-background="#F7D7D5" data-track="media/albums/nectar.mp3">
+                    <button class="cover-select" type="button" tabindex="-1" aria-label="Select Nectar">
+                        <img src="image/nectar.jpg" alt="Portrait lit from one side in red against a dark background" draggable="false">
+                    </button>
+                </li>
+                <li class="album-cover" data-position="0" data-background="#DADCDD" data-track="media/albums/betos-horn.mp3" aria-current="true">
+                    <button class="cover-select" type="button" aria-label="Select Beto's Horn">
+                        <img src="image/betos-horn.jpg" alt="Black-and-white photograph of a concert crowd with raised hands" draggable="false">
+                    </button>
+                </li>
+                <li class="album-cover" data-position="1" data-background="#FAE6AD" data-track="media/albums/nalla-freestyle.mp3">
+                    <button class="cover-select" type="button" tabindex="-1" aria-label="Select Nalla Freestyle">
+                        <img src="image/nalla-freestyle.jpg" alt="Yellow Seedhe Maut lettering over a red ornamental pattern" draggable="false">
+                    </button>
+                </li>
+                <li class="album-cover" data-position="2" data-background="#D5E3FF" data-track="media/albums/places-to-be.mp3">
+                    <button class="cover-select" type="button" tabindex="-1" aria-label="Select Places to Be">
+                        <img src="image/places-to-be.jpg" alt="Two people and lighting reflectors on a rooftop under a blue sky" draggable="false">
+                    </button>
+                </li>
+                <li class="album-cover" data-position="3" data-background="#EDEDED" data-track="media/albums/uniyal.mp3">
+                    <button class="cover-select" type="button" tabindex="-1" aria-label="Select Uniyal">
+                        <img src="image/uniyal.jpg" alt="Black-and-white photograph of three people inside a bus" draggable="false">
+                    </button>
+                </li>
+            </ol>
+            <div class="album-controls">
+                <button type="button" data-action="previous" aria-label="Previous cover">
+                    <span class="album-icon chevron previous" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-action="play" aria-label="Play track">
+                    <span class="album-icon play" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-action="next" aria-label="Next cover">
+                    <span class="album-icon chevron" aria-hidden="true"></span>
+                </button>
+            </div>
+            <audio preload="none"></audio>
+            <p class="album-status" aria-live="polite"></p>
+        </section>
+    </main>
+</body>
+</html>
