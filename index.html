@@ -7,40 +7,35 @@
     <meta name="description" content="Manas Agrawal’s portfolio of experience, education, and projects.">
     <title>Manas Agrawal</title>
     <link rel="stylesheet" href="portfolio.css">
-    <script type="module" src="portfolio.js"></script>
+    <script defer src="portfolio-data.js"></script>
+    <script defer src="portfolio.js"></script>
 </head>
-<body class="portfolio">
+<body class="portfolio" data-center-preview="name">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-        <h1 class="site-name">Manas<span>Agrawal</span></h1>
-        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>
+        <h1 class="site-name" tabindex="0" data-preview="name" data-preview-active>
+            <span>Manas</span> <span>Agrawal</span>
+            <span class="preview-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </h1>
+        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-preview="menu" hidden>
             Menu <span aria-hidden="true">+</span>
         </button>
         <nav class="site-menu" id="site-menu" aria-label="Portfolio">
             <div class="section-links">
                 <a href="#experience" data-section="experience" aria-current="location">Experience</a>
                 <a href="#education" data-section="education">Education</a>
-                <a href="#projects" data-section="projects">Projects</a>
             </div>
-            <details class="future-link about-link">
-                <summary>About</summary>
-                <p>Coming later.</p>
-            </details>
-            <details class="future-link contact-link">
-                <summary>Contact</summary>
-                <p>Coming later.</p>
-            </details>
+            <a class="projects-link" href="#projects" data-section="projects">Projects</a>
+            <button class="lately-link" type="button" data-preview="lately">Lately</button>
         </nav>
     </header>
 
     <main class="workspace" id="main" tabindex="-1">
         <div class="workspace-column">
-            <section class="section-panel" aria-labelledby="section-title">
-                <header class="section-heading">
-                    <h2 id="section-title" tabindex="-1">Experience</h2>
-                    <span class="placeholder-label">Placeholder content</span>
-                </header>
+            <section class="section-panel" aria-labelledby="section-title" tabindex="-1">
+                <h2 class="visually-hidden" id="section-title">Experience</h2>
                 <div id="section-content"></div>
+                <img class="name-preview" src="image/kayaking.webp" alt="Kayaking" decoding="async">
                 <noscript>Enable JavaScript to switch between portfolio sections.</noscript>
             </section>
             <nav class="profile-links" aria-label="Profile links">
@@ -52,6 +47,5 @@
         </div>
     </main>
 
-    <div class="site-cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>

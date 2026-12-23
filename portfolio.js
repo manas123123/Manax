@@ -1,5 +1,3 @@
-import { sections } from "./portfolio-data.js";
-
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-menu");
 const sectionLinks = [...navigation.querySelectorAll("[data-section]")];
@@ -75,10 +73,14 @@ function showCurrentSection() {
     const requested = location.hash.slice(1);
     const section = Object.hasOwn(sections, requested) ? requested : "experience";
     if (section !== activeSection) {
-        const { type, items } = sections[section];
-        const panel = element("div", activeSection && "section-content-enter");
-        panel.append(...renderSection[type](items));
-        content.replaceChildren(panel);
+        const { type, items, placeholder } = sections[section];
+        if (placeholder) {
+            content.replaceChildren();
+        } else {
+            const panel = element("div", activeSection && "section-content-enter");
+            panel.append(...renderSection[type](items));
+            content.replaceChildren(panel);
+        }
 
         for (const link of sectionLinks) {
             if (link.dataset.section === section) {
@@ -93,14 +95,13 @@ function showCurrentSection() {
 
     if (focusSectionOnChange) {
         focusSectionOnChange = false;
-        title.focus();
+        content.closest(".section-panel").focus();
     }
 }
 
 function setMenuOpen(open) {
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.querySelector("span").textContent = open ? "−" : "+";
-    if (!open) navigation.querySelectorAll("details[open]").forEach(details => { details.open = false; });
 }
 
 menuToggle.hidden = false;
@@ -115,11 +116,7 @@ navigation.addEventListener("click", event => {
 });
 document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    const openPlaceholder = event.target.closest("details[open]");
-    if (openPlaceholder) {
-        openPlaceholder.open = false;
-        openPlaceholder.querySelector("summary").focus();
-    } else if (mobile.matches && menuToggle.getAttribute("aria-expanded") === "true") {
+    if (mobile.matches && menuToggle.getAttribute("aria-expanded") === "true") {
         setMenuOpen(false);
         menuToggle.focus();
     }
@@ -128,41 +125,22 @@ mobile.addEventListener("change", () => setMenuOpen(false));
 window.addEventListener("hashchange", showCurrentSection);
 showCurrentSection();
 
-const cursor = document.querySelector(".site-cursor");
-const finePointer = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-let cursorFrame = 0;
-let pointerX, pointerY;
+const initialPreview = document.querySelector("[data-preview-active]");
+const previewCorners = initialPreview.querySelector(".preview-corners");
+let lastPreview = initialPreview;
 
-function resetCursor() {
-    cancelAnimationFrame(cursorFrame);
-    cursorFrame = 0;
-    delete document.body.dataset.cursor;
+for (const label of document.querySelectorAll("[data-preview], [data-section]")) {
+    const preview = () => {
+        if (lastPreview === label) return;
+        lastPreview.removeAttribute("data-preview-active");
+        label.setAttribute("data-preview-active", "");
+        label.append(previewCorners);
+        document.body.dataset.centerPreview = label.dataset.preview ?? label.dataset.section;
+        lastPreview = label;
+    };
+    label.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") preview();
+    });
+    label.addEventListener("focus", preview);
+    label.addEventListener("click", preview);
 }
-
-document.addEventListener("pointermove", event => {
-    if (!finePointer.matches || event.pointerType !== "mouse") return;
-    const target = event.target.closest("a, button, summary, .project-visual, .project");
-    if (!target) {
-        if (document.body.dataset.cursor) resetCursor();
-        return;
-    }
-
-    let state = "control";
-    if (target.matches(".project-visual")) state = "image";
-    else if (target.matches(".project")) state = "project";
-    else if (target.closest(".site-header")) state = "navigation";
-    if (document.body.dataset.cursor !== state) document.body.dataset.cursor = state;
-
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    if (!cursorFrame) {
-        cursorFrame = requestAnimationFrame(() => {
-            cursor.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
-            cursorFrame = 0;
-        });
-    }
-}, { passive: true });
-
-document.documentElement.addEventListener("pointerleave", resetCursor);
-window.addEventListener("blur", resetCursor);
-finePointer.addEventListener("change", resetCursor);

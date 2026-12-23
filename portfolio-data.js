@@ -1,7 +1,8 @@
-// Replace these sample entries with your own information.
-export const sections = {
+// Replace these entries with your own information and remove the placeholder flag to show them.
+const sections = {
     experience: {
         type: "timeline",
+        placeholder: true,
         items: [
             {
                 role: "Role title",
@@ -21,6 +22,7 @@ export const sections = {
     },
     education: {
         type: "timeline",
+        placeholder: true,
         items: [
             {
                 institution: "Institution name",
@@ -32,6 +34,7 @@ export const sections = {
     },
     projects: {
         type: "projects",
+        placeholder: true,
         items: [
             {
                 title: "Project title",
