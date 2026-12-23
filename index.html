@@ -3,21 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Manas Agrawal’s portfolio of experience, education, and projects.">
     <title>Manas Agrawal</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="theme.js"></script>
+    <link rel="stylesheet" href="portfolio.css">
+    <script type="module" src="portfolio.js"></script>
 </head>
-<body>
-    <nav class="component-nav" aria-label="Component previews">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="album-2.html">Album Covers</a>
-    </nav>
-    <button class="theme-toggle" type="button" hidden>Dark mode</button>
-    <main class="home-preview">
-        <svg class="wordmark" viewBox="133 250 816 293" role="img" aria-labelledby="wordmark-title">
-            <title id="wordmark-title">Manas Agrawal</title>
-            <image href="image/Manas.svg" width="2048" height="983" />
-        </svg>
+<body class="portfolio">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <h1 class="site-name">Manas<span>Agrawal</span></h1>
+        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>
+            Menu <span aria-hidden="true">+</span>
+        </button>
+        <nav class="site-menu" id="site-menu" aria-label="Portfolio">
+            <div class="section-links">
+                <a href="#experience" data-section="experience" aria-current="location">Experience</a>
+                <a href="#education" data-section="education">Education</a>
+                <a href="#projects" data-section="projects">Projects</a>
+            </div>
+            <details class="future-link about-link">
+                <summary>About</summary>
+                <p>Coming later.</p>
+            </details>
+            <details class="future-link contact-link">
+                <summary>Contact</summary>
+                <p>Coming later.</p>
+            </details>
+        </nav>
+    </header>
+
+    <main class="workspace" id="main" tabindex="-1">
+        <div class="workspace-column">
+            <section class="section-panel" aria-labelledby="section-title">
+                <header class="section-heading">
+                    <h2 id="section-title" tabindex="-1">Experience</h2>
+                    <span class="placeholder-label">Placeholder content</span>
+                </header>
+                <div id="section-content"></div>
+                <noscript>Enable JavaScript to switch between portfolio sections.</noscript>
+            </section>
+            <nav class="profile-links" aria-label="Profile links">
+                <a href="https://github.com/manas123123">GitHub</a>
+                <a href="https://www.linkedin.com/in/manas-agrawal-4a80a4183/">LinkedIn</a>
+                <a href="mailto:agrawal.manas31@gmail.com">Email</a>
+                <a href="Resume.pdf">Resume</a>
+            </nav>
+        </div>
     </main>
+
+    <div class="site-cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>
