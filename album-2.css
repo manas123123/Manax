@@ -1,0 +1,429 @@
+.album-2-page {
+    --album-scene: #0b0b0b;
+    --rail-ink: #f5f5f5;
+    --album-control-hover: color-mix(in srgb, var(--album-scene) 68%, white);
+    background: #0b0b0b;
+    isolation: isolate;
+    font-family: system-ui, sans-serif;
+}
+
+.album-2-page[data-playing] {
+    --album-scene: #090909;
+}
+
+.album-2-page::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background: #090909;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    content: "";
+}
+
+.album-2-page[data-playing]::before { opacity: 1; }
+
+.album-2-page .component-nav {
+    top: calc(1rem + env(safe-area-inset-top));
+    left: calc(1rem + env(safe-area-inset-left));
+}
+
+.album-2-page .theme-toggle {
+    top: calc(1rem + env(safe-area-inset-top));
+    right: calc(1rem + env(safe-area-inset-right));
+}
+
+.album-2-page .album-carousel {
+    --rail-gap: clamp(20px, 4.5svh, 46px);
+    --rail-tick-pitch: 1.375rem;
+    --rail-top: clamp(0px, 240px - 24svh, 72px);
+    --rail-dock: calc(2 * var(--rail-gap) + 6rem + 2 * env(safe-area-inset-bottom));
+    --cover-size: min(46vw, 50svh);
+    --rail-bottom: calc((100% + var(--rail-top) - var(--rail-dock) + var(--cover-size)) / 2);
+    position: relative;
+    height: max(420px, 100svh);
+    color: var(--rail-ink);
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.album-2-page .album-carousel:focus-visible {
+    outline: 2px solid var(--rail-ink);
+    outline-offset: -2px;
+}
+
+.album-2-page .cover-track {
+    position: relative;
+    padding: 0;
+    list-style: none;
+    user-select: none;
+    --rail-slide-duration: 620ms;
+    --rail-slide-easing: cubic-bezier(0.22, 0.68, 0.34, 1);
+    --rail-fade-duration: 140ms;
+    height: calc(100% - var(--rail-top) - var(--rail-dock));
+    margin: var(--rail-top) 0 0;
+    touch-action: pan-y pinch-zoom;
+}
+
+.album-2-page .album-cover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--cover-size);
+    aspect-ratio: 1;
+    border-radius: 14px;
+    box-shadow: 0 0.6rem 1.4rem #0007;
+    background: #202022;
+    transform: translate(-50%, -50%);
+    translate: 0;
+    transition: translate var(--rail-slide-duration) var(--rail-slide-easing);
+}
+
+.album-2-page[data-playing] .album-cover {
+    translate: var(--rail-playing-offset, 0%);
+}
+
+.album-2-page .cover-track[data-moving] .album-cover {
+    transition: none;
+}
+
+.cover-select {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: grab;
+}
+
+.cover-select:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -5px;
+}
+
+.cover-track[data-dragging],
+.cover-track[data-dragging] .cover-select {
+    cursor: grabbing;
+}
+
+.album-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.album-2-page .cover-select::before,
+.album-2-page .cover-select::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+}
+
+.album-2-page .cover-select::before {
+    z-index: 1;
+    background: #101016;
+    opacity: var(--rail-dim, 0);
+}
+
+.album-2-page .cover-select::after {
+    z-index: 2;
+    background: var(--album-scene);
+    opacity: var(--rail-edge, 0);
+}
+
+.rail-vinyl {
+    position: absolute;
+    inset: 3%;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 50%;
+    box-shadow: 0 0.4rem 1.1rem #0009;
+    transform: translateX(0);
+    transition: transform 360ms var(--rail-slide-easing), opacity 110ms ease 250ms;
+}
+
+.album-cover[data-vinyl-spinning] .rail-vinyl {
+    transition: transform var(--rail-slide-duration) var(--rail-slide-easing),
+        opacity var(--rail-fade-duration) ease
+        calc(var(--rail-slide-duration) - var(--rail-fade-duration));
+}
+
+.album-cover[data-vinyl-peek] .rail-vinyl {
+    opacity: 1;
+    transform: translateX(15%);
+}
+
+@media (hover: hover) {
+    .album-2-page .cover-track:not([data-moving]) .album-cover[data-position="0"]:not([data-vinyl-spinning], [data-vinyl-peek-suppressed]) .cover-select:hover + .rail-vinyl {
+        opacity: 1;
+        transform: translateX(15%);
+        transition: transform 360ms var(--rail-slide-easing), opacity 110ms ease;
+    }
+}
+
+.rail-vinyl-disc {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    border-radius: 50%;
+    background: url("image/vinyl-surface.webp") center / 100% 100% no-repeat;
+}
+
+.rail-vinyl-disc::after {
+    position: absolute;
+    inset: 48.35%;
+    background: radial-gradient(circle closest-side, #000 85%, transparent 100%);
+    pointer-events: none;
+    content: "";
+}
+
+.rail-vinyl-label {
+    position: relative;
+    width: 33%;
+    height: 33%;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.rail-vinyl-label img {
+    animation: rail-record-spin 1.818s linear infinite paused;
+}
+
+.album-2-page .album-cover[data-vinyl-open] .rail-vinyl {
+    opacity: 1;
+    transform: translateX(56%);
+    transition: transform var(--rail-slide-duration) var(--rail-slide-easing), opacity var(--rail-fade-duration) ease;
+}
+
+.album-2-page .album-cover[data-vinyl-spinning] .rail-vinyl-label img {
+    animation-play-state: running;
+    will-change: transform;
+}
+
+@keyframes rail-record-spin {
+    from { transform: rotate(0turn); }
+    to { transform: rotate(1turn); }
+}
+
+.rail-details {
+    position: absolute;
+    inset: calc(var(--rail-bottom) + var(--rail-gap)) 1rem auto;
+    display: grid;
+    gap: var(--rail-gap);
+}
+
+.rail-caption {
+    display: grid;
+    gap: 4px;
+    text-align: center;
+}
+
+.rail-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+}
+
+.rail-artist {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    opacity: 0.68;
+}
+
+.album-2-page .album-controls {
+    --rail-control-size: 3rem;
+    --rail-tick-gap: calc(var(--rail-control-size) / 2 + 9px);
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.rail-scrubber {
+    position: relative;
+    display: grid;
+    align-items: center;
+    width: min(22.5rem, 100%);
+    height: var(--rail-control-size);
+}
+
+.rail-scrubber::before {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--rail-ink) 34%, transparent) 0 1px, transparent 1px var(--rail-tick-pitch))
+        calc(var(--rail-tick-offset, 0) * var(--rail-tick-pitch)) center / auto 0.625rem repeat-x;
+    mask-image: linear-gradient(90deg, transparent, black 20%,
+        black calc(50% - var(--rail-tick-gap) - 1px), transparent calc(50% - var(--rail-tick-gap)),
+        transparent calc(50% + var(--rail-tick-gap)), black calc(50% + var(--rail-tick-gap) + 1px),
+        black 80%, transparent);
+    pointer-events: none;
+    content: "";
+}
+
+.rail-position {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+}
+
+.rail-position:active { cursor: grabbing; }
+
+.rail-position::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 1px;
+    background: transparent;
+}
+
+.rail-position::-moz-range-thumb {
+    width: 1px;
+    height: 1px;
+    border: 0;
+    background: transparent;
+}
+
+.album-2-page .album-controls button {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--rail-ink);
+    cursor: pointer;
+    opacity: 0.55;
+    transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.album-2-page .album-controls button[data-action="play"] {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--rail-control-size);
+    translate: -50%;
+    color: var(--rail-accent, #ae98fd);
+    background: color-mix(in srgb, var(--rail-accent, #ae98fd) 22%, var(--album-scene));
+    opacity: 1;
+}
+
+.album-2-page .album-controls button:hover {
+    background: var(--album-control-hover);
+    opacity: 1;
+}
+
+.album-2-page .album-controls button[data-action="play"]:hover {
+    background: color-mix(in srgb, var(--rail-accent, #ae98fd) 36%, var(--album-scene));
+}
+
+.album-controls button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.album-icon.chevron {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-top: 1px solid;
+    border-right: 1px solid;
+    transform: translateX(-1px) rotate(45deg);
+}
+
+.album-icon.previous {
+    transform: translateX(1px) rotate(-135deg);
+}
+
+.album-icon.play {
+    width: 0.48rem;
+    height: 0.64rem;
+    margin-left: 0.125rem;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.album-icon.pause {
+    width: 0.6rem;
+    height: 0.8rem;
+    box-sizing: border-box;
+    border-inline: 2px solid;
+}
+
+.album-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 600px), (pointer: coarse) {
+    .album-2-page .album-controls {
+        --rail-control-size: max(44px, 2.75rem);
+        gap: 8px;
+    }
+
+    .album-2-page .album-controls button {
+        width: var(--rail-control-size);
+    }
+}
+
+@media (max-width: 600px) {
+    .album-2-page .album-carousel {
+        --rail-gap: clamp(14px, 3.5svh, 24px);
+        --rail-top: calc(4rem + env(safe-area-inset-top));
+    }
+}
+
+@media (max-width: 440px) {
+    .album-2-page .component-nav {
+        left: calc(0.75rem + env(safe-area-inset-left));
+    }
+
+    .album-2-page .theme-toggle {
+        top: calc(3.75rem + env(safe-area-inset-top));
+        right: calc(0.75rem + env(safe-area-inset-right));
+    }
+
+    .album-2-page .album-carousel {
+        --rail-top: calc(6rem + env(safe-area-inset-top));
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .album-2-page .album-carousel {
+        --rail-gap: 12px;
+        --rail-top: calc(3.5rem + env(safe-area-inset-top));
+        height: max(300px, 100svh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-2-page::before,
+    .album-2-page .album-cover,
+    .album-2-page .album-controls button,
+    .album-2-page .album-cover .rail-vinyl { transition: none !important; }
+    .rail-vinyl-label img { animation: none; }
+}

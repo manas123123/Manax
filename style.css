@@ -56,6 +56,13 @@ body {
     outline-offset: 3px;
 }
 
+@media (max-width: 440px) {
+    .component-nav { left: 0.75rem; }
+    .theme-toggle { inset: 3.75rem 0.75rem auto auto; }
+    .component-nav a,
+    .theme-toggle { padding-inline: 0.625rem; }
+}
+
 .home-preview {
     box-sizing: border-box;
     display: grid;
