@@ -32,6 +32,11 @@ const sections = {
             },
         ],
     },
+    research: {
+        type: "timeline",
+        placeholder: true,
+        items: [],
+    },
     projects: {
         type: "projects",
         placeholder: true,
