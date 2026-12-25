@@ -128,6 +128,7 @@ showCurrentSection();
 const initialPreview = document.querySelector("[data-preview-active]");
 const previewCorners = initialPreview.querySelector(".preview-corners");
 const musicPreview = document.querySelector(".music-preview");
+const musicTemplate = document.querySelector("#music-template");
 let lastPreview = initialPreview;
 
 for (const label of document.querySelectorAll("[data-preview], [data-section]")) {
@@ -137,8 +138,10 @@ for (const label of document.querySelectorAll("[data-preview], [data-section]"))
         label.setAttribute("data-preview-active", "");
         label.append(previewCorners);
         document.body.dataset.centerPreview = label.dataset.preview ?? label.dataset.section;
-        if (label.dataset.preview === "music" && !musicPreview.hasAttribute("src")) {
-            musicPreview.src = musicPreview.dataset.src;
+        musicPreview.hidden = label.dataset.preview !== "music";
+        if (!musicPreview.hidden && !musicPreview.firstElementChild) {
+            musicPreview.append(musicTemplate.content.cloneNode(true));
+            mountAlbumPlayer(musicPreview.firstElementChild);
         }
         lastPreview = label;
     };

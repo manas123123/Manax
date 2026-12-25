@@ -7,17 +7,23 @@
     <meta name="description" content="Manas Agrawal’s portfolio of experience, education, and projects.">
     <title>Manas Agrawal</title>
     <link rel="preload" as="image"
-        imagesrcset="image/kayaking-960.webp 960w, image/kayaking-1920.webp 1920w, image/kayaking.webp 5229w"
+        imagesrcset="assets/photos/kayaking-960.webp 960w, assets/photos/kayaking-1920.webp 1920w, assets/photos/kayaking.webp 5229w"
         imagesizes="(max-width: 48rem) calc(100vw - 3rem), max(40vw, 78svh)" fetchpriority="high">
-    <link rel="stylesheet" href="portfolio.css">
-    <script defer src="portfolio-data.js"></script>
-    <script defer src="portfolio.js"></script>
+    <link rel="stylesheet" href="styles/portfolio.css">
+    <link rel="stylesheet" href="styles/music.css">
+    <script defer src="scripts/portfolio/content.js"></script>
+    <script defer src="scripts/music/catalog.js"></script>
+    <script defer src="scripts/music/scroll-click.js"></script>
+    <script defer src="scripts/music/rail.js"></script>
+    <script defer src="scripts/music/player.js"></script>
+    <script defer src="scripts/portfolio/site.js"></script>
 </head>
 <body class="portfolio" data-center-preview="name">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <h1 class="site-name" tabindex="0" data-preview="name" data-preview-active>
-            <span>Manas</span> <span>Agrawal</span>
+            <img class="site-wordmark" src="assets/ui/wordmark.svg" width="816" height="293" alt="Manas">
+            <span>Agrawal</span>
             <span class="preview-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </h1>
         <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-preview="menu" hidden>
@@ -48,9 +54,9 @@
             <section class="section-panel" aria-labelledby="section-title" tabindex="-1">
                 <h2 class="visually-hidden" id="section-title">SDE @ ERICSSON</h2>
                 <div id="section-content"></div>
-                <iframe class="music-preview" title="Album carousel" data-src="album-2.html#embed"></iframe>
-                <img class="name-preview" src="image/kayaking-960.webp"
-                    srcset="image/kayaking-960.webp 960w, image/kayaking-1920.webp 1920w, image/kayaking.webp 5229w"
+                <div class="music-preview" hidden></div>
+                <img class="name-preview" src="assets/photos/kayaking-960.webp"
+                    srcset="assets/photos/kayaking-960.webp 960w, assets/photos/kayaking-1920.webp 1920w, assets/photos/kayaking.webp 5229w"
                     sizes="(max-width: 48rem) calc(100vw - 3rem), max(40vw, 78svh)"
                     width="5229" height="3922" alt="Kayaking" decoding="async" fetchpriority="high">
                 <noscript>Enable JavaScript to switch between portfolio sections.</noscript>
@@ -59,10 +65,37 @@
                 <a href="https://github.com/manas123123">GitHub</a>
                 <a href="https://www.linkedin.com/in/manas-agrawal-4a80a4183/">LinkedIn</a>
                 <a href="mailto:agrawal.manas31@gmail.com">Email</a>
-                <a href="Resume.pdf">Resume</a>
+                <a href="assets/documents/Resume.pdf">Resume</a>
             </nav>
         </div>
     </main>
 
+    <template id="music-template">
+        <section class="album-carousel" aria-label="Album rail" aria-roledescription="carousel" tabindex="0">
+            <ol class="cover-track" aria-label="Album covers"></ol>
+            <div class="rail-details">
+                <div class="rail-caption">
+                    <p class="rail-title">Beto’s Horns (fred remix)</p>
+                    <p class="rail-artist">Fred again.., CA7RIEL &amp; Paco Amoroso</p>
+                </div>
+                <div class="album-controls">
+                    <button type="button" data-action="previous" aria-label="Previous cover">
+                        <span class="album-icon chevron previous" aria-hidden="true"></span>
+                    </button>
+                    <div class="rail-scrubber">
+                        <input class="rail-position" type="range" min="0" max="6" value="3" aria-label="Select album" aria-valuetext="Beto’s Horns (fred remix) by Fred again.., CA7RIEL &amp; Paco Amoroso">
+                        <button type="button" data-action="play" aria-label="Play track">
+                            <span class="album-icon play" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <button type="button" data-action="next" aria-label="Next cover">
+                        <span class="album-icon chevron" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <audio preload="none"></audio>
+            <p class="album-status" aria-live="polite"></p>
+        </section>
+    </template>
 </body>
 </html>

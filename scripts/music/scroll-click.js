@@ -1,4 +1,4 @@
-const previewClick = new Audio("first-click.wav");
+const previewClick = new Audio("assets/music/scroll-click.wav");
 previewClick.preload = "auto";
 previewClick.volume = 0.19;
 const clickContext = window.AudioContext ? new AudioContext() : null;
@@ -8,14 +8,14 @@ if (clickContext) {
     window.addEventListener("pointerdown", unlockClick, { once: true });
     window.addEventListener("pointerup", unlockClick, { once: true });
     window.addEventListener("keydown", unlockClick, { once: true });
-    fetch("first-click.wav")
+    fetch("assets/music/scroll-click.wav")
         .then(response => response.arrayBuffer())
         .then(bytes => clickContext.decodeAudioData(bytes))
         .then(buffer => { clickBuffer = buffer; })
         .catch(() => {});
 }
 
-function playPreviewClick() {
+function playScrollClick() {
     if (clickBuffer && clickContext.state === "running") {
         const source = clickContext.createBufferSource();
         const gain = clickContext.createGain();

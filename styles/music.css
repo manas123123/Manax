@@ -1,59 +1,27 @@
-.album-2-page {
-    --album-scene: #0b0b0b;
+.album-carousel {
+    --album-scene: var(--canvas);
     --rail-ink: #f5f5f5;
     --album-control-hover: color-mix(in srgb, var(--album-scene) 68%, white);
-    background: #0b0b0b;
-    isolation: isolate;
-    font-family: system-ui, sans-serif;
-}
-
-.album-2-page[data-playing] {
-    --album-scene: #090909;
-}
-
-.album-2-page::before {
-    position: fixed;
-    z-index: -1;
-    inset: 0;
-    background: #090909;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
-    content: "";
-}
-
-.album-2-page[data-playing]::before { opacity: 1; }
-
-.album-2-page .component-nav {
-    top: calc(1rem + env(safe-area-inset-top));
-    left: calc(1rem + env(safe-area-inset-left));
-}
-
-.album-2-page .theme-toggle {
-    top: calc(1rem + env(safe-area-inset-top));
-    right: calc(1rem + env(safe-area-inset-right));
-}
-
-.album-2-page .album-carousel {
-    --rail-gap: clamp(20px, 4.5svh, 46px);
+    --rail-gap: clamp(6px, 3cqh, 20px);
     --rail-tick-pitch: 1.375rem;
-    --rail-top: clamp(0px, 240px - 24svh, 72px);
-    --rail-dock: calc(2 * var(--rail-gap) + 6rem + 2 * env(safe-area-inset-bottom));
-    --cover-size: min(46vw, 50svh);
-    --rail-bottom: calc((100% + var(--rail-top) - var(--rail-dock) + var(--cover-size)) / 2);
+    --rail-dock: calc(2 * var(--rail-gap) + 5rem);
+    --cover-size: min(46cqw, 50cqh);
+    --rail-bottom: calc((100% - var(--rail-dock) + var(--cover-size)) / 2);
     position: relative;
-    height: max(420px, 100svh);
+    height: 100%;
+    background: var(--album-scene);
+    font-family: system-ui, sans-serif;
     color: var(--rail-ink);
     isolation: isolate;
     overflow: hidden;
 }
 
-.album-2-page .album-carousel:focus-visible {
+.album-carousel:focus-visible {
     outline: 2px solid var(--rail-ink);
     outline-offset: -2px;
 }
 
-.album-2-page .cover-track {
+.cover-track {
     position: relative;
     padding: 0;
     list-style: none;
@@ -61,12 +29,12 @@
     --rail-slide-duration: 620ms;
     --rail-slide-easing: cubic-bezier(0.22, 0.68, 0.34, 1);
     --rail-fade-duration: 140ms;
-    height: calc(100% - var(--rail-top) - var(--rail-dock));
-    margin: var(--rail-top) 0 0;
+    height: calc(100% - var(--rail-dock));
+    margin: 0;
     touch-action: pan-y pinch-zoom;
 }
 
-.album-2-page .album-cover {
+.album-cover {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -80,11 +48,11 @@
     transition: translate var(--rail-slide-duration) var(--rail-slide-easing);
 }
 
-.album-2-page[data-playing] .album-cover {
+.album-carousel[data-playing] .album-cover {
     translate: var(--rail-playing-offset, 0%);
 }
 
-.album-2-page .cover-track[data-moving] .album-cover {
+.cover-track[data-moving] .album-cover {
     transition: none;
 }
 
@@ -119,21 +87,21 @@
     object-fit: cover;
 }
 
-.album-2-page .cover-select::before,
-.album-2-page .cover-select::after {
+.cover-select::before,
+.cover-select::after {
     position: absolute;
     inset: 0;
     pointer-events: none;
     content: "";
 }
 
-.album-2-page .cover-select::before {
+.cover-select::before {
     z-index: 1;
     background: #101016;
     opacity: var(--rail-dim, 0);
 }
 
-.album-2-page .cover-select::after {
+.cover-select::after {
     z-index: 2;
     background: var(--album-scene);
     opacity: var(--rail-edge, 0);
@@ -162,7 +130,7 @@
 }
 
 @media (hover: hover) {
-    .album-2-page .cover-track:not([data-moving]) .album-cover[data-position="0"]:not([data-vinyl-spinning], [data-vinyl-peek-suppressed]) .cover-select:hover + .rail-vinyl {
+    .cover-track:not([data-moving]) .album-cover[data-position="0"]:not([data-vinyl-spinning], [data-vinyl-peek-suppressed]) .cover-select:hover + .rail-vinyl {
         opacity: 1;
         transform: translateX(15%);
         transition: transform 360ms var(--rail-slide-easing), opacity 110ms ease;
@@ -176,7 +144,7 @@
     height: 100%;
     place-items: center;
     border-radius: 50%;
-    background: url("image/vinyl-surface.webp") center / 100% 100% no-repeat;
+    background: url("../assets/music/vinyl-surface.webp") center / 100% 100% no-repeat;
 }
 
 .rail-vinyl-disc::after {
@@ -199,13 +167,13 @@
     animation: rail-record-spin 1.818s linear infinite paused;
 }
 
-.album-2-page .album-cover[data-vinyl-open] .rail-vinyl {
+.album-cover[data-vinyl-open] .rail-vinyl {
     opacity: 1;
     transform: translateX(56%);
     transition: transform var(--rail-slide-duration) var(--rail-slide-easing), opacity var(--rail-fade-duration) ease;
 }
 
-.album-2-page .album-cover[data-vinyl-spinning] .rail-vinyl-label img {
+.album-cover[data-vinyl-spinning] .rail-vinyl-label img {
     animation-play-state: running;
     will-change: transform;
 }
@@ -243,7 +211,7 @@
     opacity: 0.68;
 }
 
-.album-2-page .album-controls {
+.album-controls {
     --rail-control-size: 3rem;
     --rail-tick-gap: calc(var(--rail-control-size) / 2 + 9px);
     position: relative;
@@ -302,7 +270,7 @@
     background: transparent;
 }
 
-.album-2-page .album-controls button {
+.album-controls button {
     display: grid;
     flex-shrink: 0;
     place-items: center;
@@ -318,7 +286,7 @@
     transition: background-color 160ms ease, opacity 160ms ease;
 }
 
-.album-2-page .album-controls button[data-action="play"] {
+.album-controls button[data-action="play"] {
     position: absolute;
     left: 50%;
     top: 0;
@@ -329,12 +297,12 @@
     opacity: 1;
 }
 
-.album-2-page .album-controls button:hover {
+.album-controls button:hover {
     background: var(--album-control-hover);
     opacity: 1;
 }
 
-.album-2-page .album-controls button[data-action="play"]:hover {
+.album-controls button[data-action="play"]:hover {
     background: color-mix(in srgb, var(--rail-accent, #ae98fd) 36%, var(--album-scene));
 }
 
@@ -379,72 +347,24 @@
     white-space: nowrap;
 }
 
-@media (max-width: 600px), (pointer: coarse) {
-    .album-2-page .album-controls {
+@container (max-width: 600px) {
+    .album-controls {
         --rail-control-size: max(44px, 2.75rem);
         gap: 8px;
     }
 
-    .album-2-page .album-controls button {
+    .album-controls button {
         width: var(--rail-control-size);
     }
 }
 
-@media (max-width: 600px) {
-    .album-2-page .album-carousel {
-        --rail-gap: clamp(14px, 3.5svh, 24px);
-        --rail-top: calc(4rem + env(safe-area-inset-top));
-    }
-}
-
-@media (max-width: 440px) {
-    .album-2-page .component-nav {
-        left: calc(0.75rem + env(safe-area-inset-left));
+@media (pointer: coarse) {
+    .album-controls {
+        --rail-control-size: max(44px, 2.75rem);
+        gap: 8px;
     }
 
-    .album-2-page .theme-toggle {
-        top: calc(3.75rem + env(safe-area-inset-top));
-        right: calc(0.75rem + env(safe-area-inset-right));
+    .album-controls button {
+        width: var(--rail-control-size);
     }
-
-    .album-2-page .album-carousel {
-        --rail-top: calc(6rem + env(safe-area-inset-top));
-    }
-}
-
-@media (max-height: 500px) and (orientation: landscape) {
-    .album-2-page .album-carousel {
-        --rail-gap: 12px;
-        --rail-top: calc(3.5rem + env(safe-area-inset-top));
-        height: max(300px, 100svh);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .album-2-page::before,
-    .album-2-page .album-cover,
-    .album-2-page .album-controls button,
-    .album-2-page .album-cover .rail-vinyl { transition: none !important; }
-    .rail-vinyl-label img { animation: none; }
-}
-.album-embed .component-nav,
-.album-embed .theme-toggle,
-.album-embed .album-2-page::before {
-    display: none;
-}
-
-.album-embed .album-2-page {
-    --album-scene: #050609;
-    background: var(--album-scene);
-}
-
-.album-embed .album-2-page[data-playing] {
-    --album-scene: #050609;
-}
-
-.album-embed .album-2-page .album-carousel {
-    --rail-top: 0px;
-    --rail-gap: clamp(6px, 3svh, 20px);
-    --rail-dock: calc(2 * var(--rail-gap) + 5rem);
-    height: 100svh;
 }
