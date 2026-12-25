@@ -103,7 +103,10 @@ button { color: inherit; }
     padding-block: .22rem;
 }
 
-.section-links a, .project-links a { position: relative; }
+.section-links a, .project-links a {
+    position: relative;
+    font-size: .87rem;
+}
 
 .preview-corners {
     position: absolute;
