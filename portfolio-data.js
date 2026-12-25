@@ -37,6 +37,10 @@ const sections = {
         placeholder: true,
         items: [],
     },
+    openstory: { type: "projects", placeholder: true, items: [] },
+    opencodex: { type: "projects", placeholder: true, items: [] },
+    stocksprout: { type: "projects", placeholder: true, items: [] },
+    raytracer: { type: "projects", placeholder: true, items: [] },
     projects: {
         type: "projects",
         placeholder: true,
