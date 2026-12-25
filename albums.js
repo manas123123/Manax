@@ -18,6 +18,7 @@ let railMotion;
 
 function showCover(step, { fromRail = false, autoplay = false } = {}) {
     const next = (selected + step + covers.length) % covers.length;
+    if (fromRail && next !== selected) playPreviewClick();
     if (playing && !autoplay && next !== selected) pauseTrack();
     if (next !== selected) railMotion?.clearRecordPeek();
     selected = next;

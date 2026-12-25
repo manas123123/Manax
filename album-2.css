@@ -427,3 +427,24 @@
     .album-2-page .album-cover .rail-vinyl { transition: none !important; }
     .rail-vinyl-label img { animation: none; }
 }
+.album-embed .component-nav,
+.album-embed .theme-toggle,
+.album-embed .album-2-page::before {
+    display: none;
+}
+
+.album-embed .album-2-page {
+    --album-scene: #050609;
+    background: var(--album-scene);
+}
+
+.album-embed .album-2-page[data-playing] {
+    --album-scene: #050609;
+}
+
+.album-embed .album-2-page .album-carousel {
+    --rail-top: 0px;
+    --rail-gap: clamp(6px, 3svh, 20px);
+    --rail-dock: calc(2 * var(--rail-gap) + 5rem);
+    height: 100svh;
+}

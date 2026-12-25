@@ -29,7 +29,7 @@ class CssAlbumRail {
     }
 
     layout() {
-        const width = this.track.clientWidth;
+        const width = window.frameElement?.parentElement.clientWidth || this.track.clientWidth;
         const widthRatio = 0.46 + 0.15 * CssAlbumRail.easeBetween(900, 360, width);
         const coverSize = Math.min(this.carousel.clientHeight * 0.51, this.track.clientHeight * 0.78, width * widthRatio);
         if (coverSize === this.coverSize) return;

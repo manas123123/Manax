@@ -127,6 +127,7 @@ showCurrentSection();
 
 const initialPreview = document.querySelector("[data-preview-active]");
 const previewCorners = initialPreview.querySelector(".preview-corners");
+const musicPreview = document.querySelector(".music-preview");
 let lastPreview = initialPreview;
 
 for (const label of document.querySelectorAll("[data-preview], [data-section]")) {
@@ -136,11 +137,16 @@ for (const label of document.querySelectorAll("[data-preview], [data-section]"))
         label.setAttribute("data-preview-active", "");
         label.append(previewCorners);
         document.body.dataset.centerPreview = label.dataset.preview ?? label.dataset.section;
+        if (label.dataset.preview === "music" && !musicPreview.hasAttribute("src")) {
+            musicPreview.src = musicPreview.dataset.src;
+        }
         lastPreview = label;
     };
     label.addEventListener("pointerenter", event => {
-        if (event.pointerType === "mouse") preview();
+        if (event.pointerType !== "mouse") return;
+        preview();
     });
     label.addEventListener("focus", preview);
     label.addEventListener("click", preview);
 }
+
