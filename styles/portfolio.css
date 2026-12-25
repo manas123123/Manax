@@ -148,6 +148,89 @@ button { color: inherit; }
     background: transparent;
 }
 
+.music-links {
+    position: relative;
+    z-index: 2;
+}
+
+.music-label {
+    position: relative;
+    z-index: 1;
+}
+
+.music-volume {
+    position: absolute;
+    inset-inline-start: 100%;
+    inset-block-start: 50%;
+    transform: translate(-.25rem, -50%);
+    display: flex;
+    align-items: center;
+    padding-inline: .45rem .25rem;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease, visibility 150ms step-end;
+}
+
+.music-links[data-playback="playing"]:is(:hover, :focus-within) .music-volume {
+    transform: translate(0, -50%);
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.music-volume input {
+    width: 3.75rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: color-mix(in srgb, var(--music-accent, #f1f0ec) 40%, white);
+}
+
+.music-volume input::-webkit-slider-thumb {
+    transform: scale(.8);
+}
+
+.music-volume input::-moz-range-thumb {
+    transform: scale(.8);
+}
+
+.music-equalizer {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 2.5em);
+    height: 1.05em;
+    transform: translate(-50%, -50%);
+    display: flex;
+    visibility: hidden;
+    transition: visibility 300ms step-end;
+    align-items: flex-end;
+    gap: 1px;
+    color: color-mix(in srgb, var(--music-accent, #f1f0ec) 45%, white);
+    opacity: .55;
+    pointer-events: none;
+}
+
+.music-links[data-playback="playing"] .music-equalizer {
+    visibility: visible;
+    transition: none;
+}
+
+.music-equalizer i {
+    flex: 1;
+    height: 100%;
+    background: currentColor;
+    transform: scaleY(.12);
+    transform-origin: center bottom;
+}
+
+.music-links:not([data-playback="playing"]) .music-equalizer i {
+    transform: scaleY(0) !important;
+    transition: transform 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-equalizer i { transform: scaleY(.35) !important; }
+}
+
 @media (hover: hover) and (pointer: fine) {
     .site-name:hover > .site-wordmark { filter: brightness(0); }
     .portfolio :is(.site-menu a, .lower-links button, .profile-links a, .menu-toggle):hover,

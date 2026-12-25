@@ -129,7 +129,70 @@ const initialPreview = document.querySelector("[data-preview-active]");
 const previewCorners = initialPreview.querySelector(".preview-corners");
 const musicPreview = document.querySelector(".music-preview");
 const musicTemplate = document.querySelector("#music-template");
+const musicLinks = document.querySelector(".music-links");
 let lastPreview = initialPreview;
+
+function connectMusicEqualizer(carousel) {
+    const audio = carousel.querySelector("audio");
+    const bars = [...musicLinks.querySelectorAll(".music-equalizer i")];
+    const volume = musicLinks.querySelector('input[type="range"]');
+    volume.value = audio.volume;
+    volume.addEventListener("input", () => { audio.volume = volume.valueAsNumber; });
+    audio.addEventListener("volumechange", () => { volume.value = audio.volume; });
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame;
+    let levels;
+
+    function draw() {
+        const position = audio.currentTime * 4;
+        const index = Math.min(Math.floor(position), levels.length / 4 - 1) * 4;
+        bars.forEach((bar, band) => {
+            const current = parseInt(levels[index + band], 16);
+            const next = parseInt(levels[index + band + 4] ?? levels[index + band], 16);
+            const level = current + (next - current) * (position % 1);
+            bar.style.transform = `scaleY(${.08 + .92 * level / 15})`;
+        });
+        frame = requestAnimationFrame(draw);
+    }
+
+    function stopDrawing() {
+        cancelAnimationFrame(frame);
+        frame = undefined;
+    }
+
+    function startDrawing() {
+        if (!levels || frame !== undefined || audio.paused || audio.ended || reducedMotion.matches) return;
+        frame = requestAnimationFrame(draw);
+    }
+
+    reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) stopDrawing();
+        else startDrawing();
+    });
+
+    function showPlaying() {
+        if (audio.paused || audio.ended) return;
+        const track = audio.getAttribute("src")?.split("/").pop()?.replace(/\.mp3$/, "");
+        levels = musicLevels[track];
+        musicLinks.style.setProperty("--music-accent", carousel.style.getPropertyValue("--rail-accent"));
+        musicLinks.dataset.playback = "playing";
+        startDrawing();
+    }
+    audio.addEventListener("play", showPlaying);
+    audio.addEventListener("playing", showPlaying);
+    audio.addEventListener("pause", () => {
+        if (audio.paused && !audio.ended && musicLinks.dataset.playback === "playing") {
+            stopDrawing();
+            musicLinks.dataset.playback = "paused";
+        }
+    });
+    for (const event of ["ended", "emptied", "error"]) {
+        audio.addEventListener(event, () => {
+            stopDrawing();
+            delete musicLinks.dataset.playback;
+        });
+    }
+}
 
 for (const label of document.querySelectorAll("[data-preview], [data-section]")) {
     const preview = () => {
@@ -142,6 +205,7 @@ for (const label of document.querySelectorAll("[data-preview], [data-section]"))
         if (!musicPreview.hidden && !musicPreview.firstElementChild) {
             musicPreview.append(musicTemplate.content.cloneNode(true));
             mountAlbumPlayer(musicPreview.firstElementChild);
+            connectMusicEqualizer(musicPreview.firstElementChild);
         }
         lastPreview = label;
     };
