@@ -69,10 +69,22 @@
                         sizes="(max-width: 48rem) 60vw, 25vw" alt="Kayaking" loading="lazy">
                     <video class="collage-video" src="assets/preview/landscape.mp4"
                         poster="assets/preview/landscape-poster.jpg" aria-label="Sample landscape clip"
-                        controls muted loop playsinline preload="none"></video>
+                        muted loop playsinline preload="none" disablepictureinpicture
+                        disableremoteplayback></video>
                     <img class="collage-portrait" src="assets/preview/portrait.jpg"
                         alt="Portrait of Manas" loading="lazy">
-                    <div class="collage-text"><p>A few things worth keeping.</p></div>
+                    <div class="collage-text">
+                        <p>A few things worth keeping.</p>
+                        <svg class="collage-fit-text" viewBox="0 7 260 85" preserveAspectRatio="none"
+                            role="img" aria-label="A few things worth keeping.">
+                            <text x="0" y="39" textLength="260" lengthAdjust="spacingAndGlyphs" aria-hidden="true">A few things</text>
+                            <text x="0" y="83" textLength="260" lengthAdjust="spacingAndGlyphs" aria-hidden="true">worth keeping.</text>
+                        </svg>
+                        <div class="research-tile-copy">
+                            <h3>Research @ YU</h3>
+                            <p>Research details to come.</p>
+                        </div>
+                    </div>
                 </section>
                 <div class="music-preview" hidden></div>
                 <img class="name-preview" src="assets/photos/kayaking-960.webp"
