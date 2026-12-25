@@ -127,6 +127,9 @@ showCurrentSection();
 
 const initialPreview = document.querySelector("[data-preview-active]");
 const previewCorners = initialPreview.querySelector(".preview-corners");
+const collagePreview = document.querySelector(".preview-collage");
+const collageVideo = collagePreview.querySelector("video");
+const collageMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const musicPreview = document.querySelector(".music-preview");
 const musicTemplate = document.querySelector("#music-template");
 const musicLinks = document.querySelector(".music-links");
@@ -201,6 +204,14 @@ for (const label of document.querySelectorAll("[data-preview], [data-section]"))
         label.setAttribute("data-preview-active", "");
         label.append(previewCorners);
         document.body.dataset.centerPreview = label.dataset.preview ?? label.dataset.section;
+        const wasCollageVisible = !collagePreview.hidden;
+        collagePreview.hidden = !label.hasAttribute("data-section");
+        if (collagePreview.hidden) {
+            collageVideo.pause();
+        } else {
+            collagePreview.setAttribute("aria-label", `${label.textContent.trim()} collage preview`);
+            if (!wasCollageVisible && !collageMotion.matches) collageVideo.play().catch(() => {});
+        }
         musicPreview.hidden = label.dataset.preview !== "music";
         if (!musicPreview.hidden && !musicPreview.firstElementChild) {
             musicPreview.append(musicTemplate.content.cloneNode(true));
