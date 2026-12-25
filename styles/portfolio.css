@@ -355,24 +355,19 @@ button { color: inherit; }
     position: relative;
     container-type: size;
     overflow: hidden;
-    background: var(--panel);
+    background: var(--canvas);
     color: var(--ink);
     box-shadow: inset 0 -1rem 3rem -.75rem #ffffff13;
 }
 
 .portfolio[data-center-preview="research"] .collage-text > p { display: none; }
-.portfolio[data-center-preview="research"] .research-tile-copy { display: grid; gap: .15rem; }
+.portfolio[data-center-preview="research"] .research-tile-copy { display: block; }
 
 .research-tile-copy h3 {
     margin: 0;
-    font-size: clamp(.7rem, min(11cqw, 36cqh), 1.2rem);
-    line-height: 1.1;
+    font-size: min(19cqw, 48cqh, 2.75rem);
+    line-height: 1;
     font-weight: 650;
-}
-
-.research-tile-copy p {
-    color: var(--muted);
-    font-size: clamp(.6rem, min(8cqw, 26cqh), .8rem);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -380,25 +375,6 @@ button { color: inherit; }
         filter: brightness(1.1);
     }
 
-    .research-tile-copy {
-        transition: transform 300ms ease;
-        transform: translateY(.25em);
-    }
-
-    .research-tile-copy p {
-        opacity: .7;
-        transition: opacity 300ms ease;
-    }
-
-    .collage-text:hover .research-tile-copy,
-    .portfolio:has([data-section="research"]:focus-visible) .research-tile-copy {
-        transform: translateY(-.15em);
-    }
-
-    .collage-text:hover .research-tile-copy p,
-    .portfolio:has([data-section="research"]:focus-visible) .research-tile-copy p {
-        opacity: 1;
-    }
 }
 
 .profile-links {
